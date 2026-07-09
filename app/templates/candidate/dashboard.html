@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Candidate Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Welcome back, {{ current_user.full_name.split(' ')[0] }} 👋</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-1"><small>Applied</small><h3>{{ stats.applied }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-2"><small>Shortlisted</small><h3>{{ stats.shortlisted }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-3"><small>Interviews</small><h3>{{ stats.interviews }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-4"><small>Selected</small><h3>{{ stats.selected }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-5"><small>Saved Jobs</small><h3>{{ stats.saved }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-1"><small>Profile</small><h3>{{ profile.profile_completion or 0 }}%</h3></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card p-3">
+      <h5>Recent Applications</h5>
+      {% for a in applications %}
+      <div class="d-flex justify-content-between border-bottom py-2">
+        <div>
+          <strong>{{ a.job.title }}</strong>
+          <div class="small text-muted">{{ a.applied_at.strftime('%b %d, %Y') }}</div>
+        </div>
+        <span class="badge bg-secondary align-self-center">{{ a.status.replace('_',' ').title() }}</span>
+      </div>
+      {% else %}
+      <p class="text-muted">No applications yet. <a href="{{ url_for('candidate.job_search') }}">Browse jobs</a></p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="card p-3 mb-3">
+      <h5>AI Recommended Jobs</h5>
+      {% for job in recommended %}
+      <div class="py-2 border-bottom">
+        <a href="{{ url_for('candidate.job_detail', job_id=job.id) }}">{{ job.title }}</a>
+        <div class="small text-muted">{{ job.location }}</div>
+      </div>
+      {% else %}
+      <p class="text-muted small">Add skills to your profile to get AI job recommendations.</p>
+      {% endfor %}
+    </div>
+    <div class="card p-3">
+      <h5>Notifications</h5>
+      {% for n in notifications %}
+      <div class="py-2 border-bottom small">{{ n.message }}</div>
+      {% else %}
+      <p class="text-muted small">No notifications.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

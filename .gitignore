@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+*.db
+instance/
+app/static/uploads/resumes/*
+!app/static/uploads/resumes/.gitkeep
+.venv/
+venv/
+.DS_Store
+*.egg-info/
+.pytest_cache/

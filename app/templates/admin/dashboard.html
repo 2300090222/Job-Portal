@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Admin Dashboard</h3>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-1"><small>Users</small><h3>{{ stats.users }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-2"><small>Candidates</small><h3>{{ stats.candidates }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-3"><small>Recruiters</small><h3>{{ stats.recruiters }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-4"><small>Jobs</small><h3>{{ stats.jobs }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-5"><small>Companies</small><h3>{{ stats.companies }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-1"><small>Applications</small><h3>{{ stats.applications }}</h3></div></div>
+</div>
+<div class="d-flex gap-2 mb-4">
+  <a href="{{ url_for('admin.users') }}" class="btn btn-outline-primary">Manage Users</a>
+  <a href="{{ url_for('admin.jobs') }}" class="btn btn-outline-primary">Manage Jobs</a>
+  <a href="{{ url_for('admin.companies') }}" class="btn btn-outline-primary">Companies</a>
+  <a href="{{ url_for('admin.reports') }}" class="btn btn-outline-primary">Reports</a>
+  <a href="{{ url_for('admin.audit_logs') }}" class="btn btn-outline-primary">Audit Logs</a>
+</div>
+<div class="card p-3">
+  <h5>Recent Activity</h5>
+  {% for log in recent_logs %}
+  <div class="border-bottom py-2 small">{{ log.action }} — {{ log.created_at.strftime('%b %d, %H:%M') }}</div>
+  {% else %}
+  <p class="text-muted">No activity yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

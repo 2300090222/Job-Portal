@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<h3 class="mb-4">My Applications</h3>
+<table class="table bg-white">
+<thead><tr><th>Job</th><th>Applied</th><th>Match %</th><th>Status</th></tr></thead>
+<tbody>
+{% for a in applications %}
+<tr>
+  <td><a href="{{ url_for('candidate.job_detail', job_id=a.job.id) }}">{{ a.job.title }}</a></td>
+  <td>{{ a.applied_at.strftime('%b %d, %Y') }}</td>
+  <td>{{ a.match_score or '-' }}%</td>
+  <td><span class="badge bg-secondary">{{ a.status.replace('_',' ').title() }}</span></td>
+</tr>
+{% else %}
+<tr><td colspan="4" class="text-muted">No applications yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <h3>{{ job.title }}</h3>
+      <p class="text-muted">{{ job.company.name if job.company else 'Confidential Company' }} &middot; {{ job.location or 'Remote' }} &middot; {{ job.job_type }}</p>
+      {% if job.salary_min %}<p><strong>Salary:</strong> {{ job.salary_min }} - {{ job.salary_max }}</p>{% endif %}
+      <h5 class="mt-3">Description</h5>
+      <p style="white-space:pre-line">{{ job.description }}</p>
+      {% if job.required_skills %}
+      <h5 class="mt-3">Required Skills</h5>
+      {% for s in job.required_skills.split(',') %}<span class="badge-skill">{{ s.strip() }}</span>{% endfor %}
+      {% endif %}
+      {% if job.deadline %}<p class="mt-3 text-muted small">Apply before {{ job.deadline.strftime('%b %d, %Y') }}</p>{% endif %}
+
+      <div class="mt-3 d-flex gap-2">
+        <a href="{{ url_for('candidate.interview_prep', job_id=job.id) }}" class="btn btn-outline-secondary btn-sm">AI Interview Prep</a>
+        <a href="{{ url_for('candidate.generate_cover_letter', job_id=job.id) }}" class="btn btn-outline-secondary btn-sm">Generate Cover Letter</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    {% if match_result %}
+    <div class="card p-3 mb-3">
+      <h6>AI Match Score</h6>
+      <div class="match-score text-primary">{{ match_result.match_percent }}%</div>
+      {% if match_result.missing_skills %}
+      <p class="small mt-2 mb-1"><strong>Missing skills:</strong></p>
+      {% for s in match_result.missing_skills %}<span class="badge bg-danger-subtle text-danger me-1">{{ s }}</span>{% endfor %}
+      {% endif %}
+      <p class="small text-muted mt-2">{{ match_result.suggestions[0] }}</p>
+    </div>
+    {% endif %}
+
+    <div class="card p-3">
+      {% if existing %}
+        <p class="text-success"><i class="bi bi-check-circle"></i> Already applied</p>
+        <span class="badge bg-secondary">{{ existing.status.replace('_',' ').title() }}</span>
+      {% else %}
+        <form method="post">
+          <label class="form-label small">Cover Letter (optional)</label>
+          <textarea name="cover_letter" class="form-control mb-2" rows="4" placeholder="Why are you a great fit?"></textarea>
+          <button type="submit" class="btn btn-primary w-100">Apply Now</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

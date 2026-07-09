@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Search Results{% endblock %}
+{% block content %}
+<h4>Search results for "{{ q }}"</h4>
+<h6 class="mt-4">Jobs</h6>
+{% for job in jobs %}
+<div class="card p-3 mb-2"><a href="{{ url_for('candidate.job_detail', job_id=job.id) if current_user.is_authenticated else url_for('auth.login') }}">{{ job.title }}</a></div>
+{% else %}
+<p class="text-muted">No jobs found.</p>
+{% endfor %}
+<h6 class="mt-4">Companies</h6>
+{% for c in companies %}
+<div class="card p-3 mb-2">{{ c.name }}</div>
+{% else %}
+<p class="text-muted">No companies found.</p>
+{% endfor %}
+{% endblock %}

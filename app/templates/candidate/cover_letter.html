@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}AI Cover Letter{% endblock %}
+{% block content %}
+<h3 class="mb-4">AI-Generated Cover Letter for {{ job.title }}</h3>
+<div class="card p-4">
+  <pre style="white-space:pre-line;font-family:inherit">{{ letter }}</pre>
+</div>
+<a href="{{ url_for('candidate.job_detail', job_id=job.id) }}" class="btn btn-outline-secondary mt-3">Back to Job</a>
+{% endblock %}

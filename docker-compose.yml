@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://jobportal:jobportal@db:3306/jobportal
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - FLASK_DEBUG=0
+    depends_on:
+      - db
+    volumes:
+      - uploads:/app/app/static/uploads
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      - MYSQL_DATABASE=jobportal
+      - MYSQL_USER=jobportal
+      - MYSQL_PASSWORD=jobportal
+      - MYSQL_ROOT_PASSWORD=rootpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
+  uploads:

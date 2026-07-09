@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Manage Jobs{% endblock %}
+{% block content %}
+<h3 class="mb-4">Manage Jobs</h3>
+<table class="table bg-white">
+<thead><tr><th>Title</th><th>Recruiter</th><th>Status</th><th>Posted</th><th>Action</th></tr></thead>
+<tbody>
+{% for job in jobs %}
+<tr>
+  <td>{{ job.title }}</td>
+  <td>{{ job.recruiter.user.full_name }}</td>
+  <td><span class="badge bg-{{ 'success' if job.status=='active' else 'secondary' }}">{{ job.status }}</span></td>
+  <td>{{ job.created_at.strftime('%b %d, %Y') }}</td>
+  <td>{% if job.status != 'closed' %}<form method="post" action="{{ url_for('admin.remove_job', job_id=job.id) }}"><button class="btn btn-sm btn-outline-danger">Close</button></form>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

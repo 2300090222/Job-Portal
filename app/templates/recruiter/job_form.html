@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Job' if job else 'Post a Job' }}{% endblock %}
+{% block content %}
+<h3 class="mb-4">{{ 'Edit Job' if job else 'Post a New Job' }}</h3>
+<div class="card p-4">
+<form method="post">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Job Title</label>
+      <input type="text" name="title" class="form-control" value="{{ job.title if job else '' }}" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Location</label>
+      <input type="text" name="location" class="form-control" value="{{ job.location if job else '' }}">
+    </div>
+    <div class="col-12">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control" rows="5" required>{{ job.description if job else '' }}</textarea>
+    </div>
+    <div class="col-12">
+      <label class="form-label">Required Skills (comma-separated)</label>
+      <input type="text" name="required_skills" class="form-control" placeholder="python, flask, sql" value="{{ job.required_skills if job else '' }}">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Job Type</label>
+      <select name="job_type" class="form-select">
+        {% for t in ['full-time','part-time','contract','internship'] %}
+        <option value="{{ t }}" {{ 'selected' if job and job.job_type == t }}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Work Mode</label>
+      <select name="work_mode" class="form-select">
+        {% for m in ['remote','hybrid','onsite'] %}
+        <option value="{{ m }}" {{ 'selected' if job and job.work_mode == m }}>{{ m }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Experience Required</label>
+      <input type="text" name="experience_required" class="form-control" placeholder="2-4 years" value="{{ job.experience_required if job else '' }}">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Salary Min</label>
+      <input type="number" name="salary_min" class="form-control" value="{{ job.salary_min if job else '' }}">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Salary Max</label>
+      <input type="number" name="salary_max" class="form-control" value="{{ job.salary_max if job else '' }}">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Application Deadline</label>
+      <input type="date" name="deadline" class="form-control" value="{{ job.deadline if job else '' }}">
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary mt-4">{{ 'Update Job' if job else 'Post Job' }}</button>
+</form>
+</div>
+{% endblock %}

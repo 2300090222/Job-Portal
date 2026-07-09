@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Interview Prep{% endblock %}
+{% block content %}
+<h3 class="mb-4">AI Interview Prep — {{ job.title }}</h3>
+
+{% for category, qs in questions.items() %}
+<div class="card p-3 mb-3">
+  <h5 class="text-capitalize">{{ category }} Questions</h5>
+  {% for q in qs %}
+  <div class="border-bottom py-2">
+    <p class="mb-2">{{ q }}</p>
+    <form method="post" action="{{ url_for('candidate.interview_practice', job_id=job.id) }}">
+      <input type="hidden" name="question" value="{{ q }}">
+      <textarea name="answer" class="form-control mb-2" rows="2" placeholder="Type your answer to get AI feedback..."></textarea>
+      <button class="btn btn-sm btn-outline-primary">Get AI Feedback</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

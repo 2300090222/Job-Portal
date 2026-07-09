@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}JobPortal — Find Your Next Role{% endblock %}
+{% block content %}
+<div class="hero mb-5">
+  <h1 class="fw-bold">Hire smarter. Get hired faster.</h1>
+  <p class="lead mb-4">AI-powered resume matching, interview prep, and recruitment pipelines — all in one platform.</p>
+  <div class="d-flex gap-3">
+    <span class="badge bg-light text-dark fs-6 px-3 py-2">{{ stats.jobs }} Active Jobs</span>
+    <span class="badge bg-light text-dark fs-6 px-3 py-2">{{ stats.companies }} Companies</span>
+  </div>
+  {% if not current_user.is_authenticated %}
+  <div class="mt-4">
+    <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg me-2">Get Started</a>
+  </div>
+  {% endif %}
+</div>
+
+<h4 class="mb-3">Featured Jobs</h4>
+<div class="row g-3">
+  {% for job in featured_jobs %}
+  <div class="col-md-4">
+    <div class="card job-card p-3 h-100">
+      <h5>{{ job.title }}</h5>
+      <p class="text-muted small mb-1"><i class="bi bi-geo-alt"></i> {{ job.location or 'Remote' }} &middot; {{ job.job_type or 'Full-time' }}</p>
+      <p class="small">{{ job.description[:100] }}...</p>
+      <a href="{{ url_for('auth.login') if not current_user.is_authenticated else url_for('candidate.job_detail', job_id=job.id) }}" class="btn btn-sm btn-outline-primary mt-auto">View Job</a>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">No active jobs yet — check back soon.</p>
+  {% endfor %}
+</div>
+{% endblock %}

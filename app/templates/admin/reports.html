@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h3 class="mb-4">Reports</h3>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4"><h5>Applications by Status</h5><canvas id="statusChart"></canvas></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-4"><h5>Jobs by Type</h5><canvas id="typeChart"></canvas></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('statusChart'), {
+  type: 'doughnut',
+  data: { labels: {{ by_status.keys()|list|tojson }}, datasets: [{ data: {{ by_status.values()|list|tojson }}, backgroundColor: ['#4e54c8','#11998e','#ee0979','#f7971e','#396afc','#999'] }] }
+});
+new Chart(document.getElementById('typeChart'), {
+  type: 'pie',
+  data: { labels: {{ jobs_by_type.keys()|list|tojson }}, datasets: [{ data: {{ jobs_by_type.values()|list|tojson }}, backgroundColor: ['#4e54c8','#11998e','#ee0979','#f7971e'] }] }
+});
+</script>
+{% endblock %}

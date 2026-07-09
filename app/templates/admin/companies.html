@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Companies{% endblock %}
+{% block content %}
+<h3 class="mb-4">Companies</h3>
+<table class="table bg-white">
+<thead><tr><th>Name</th><th>Industry</th><th>Jobs Posted</th></tr></thead>
+<tbody>
+{% for c in companies %}
+<tr><td>{{ c.name }}</td><td>{{ c.industry or '-' }}</td><td>{{ c.jobs|length }}</td></tr>
+{% else %}
+<tr><td colspan="3" class="text-muted">No companies yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<h3 class="mb-4">Recruiter Analytics</h3>
+<div class="card p-4">
+  <canvas id="statusChart" height="100"></canvas>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('statusChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: {{ by_status.keys()|list|tojson }},
+    datasets: [{ label: 'Applications', data: {{ by_status.values()|list|tojson }}, backgroundColor: '#4e54c8' }]
+  }
+});
+</script>
+{% endblock %}

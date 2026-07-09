@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Recruiter Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3>Recruiter Dashboard</h3>
+  <a href="{{ url_for('recruiter.job_create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Post a Job</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-1"><small>Jobs</small><h3>{{ stats.total_jobs }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-2"><small>Applications</small><h3>{{ stats.applications }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-3"><small>Shortlisted</small><h3>{{ stats.shortlisted }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-4"><small>Interviews</small><h3>{{ stats.interviews }}</h3></div></div>
+  <div class="col-6 col-md-2"><div class="stat-card bg-grad-5"><small>Selected</small><h3>{{ stats.selected }}</h3></div></div>
+</div>
+
+<div class="card p-3">
+  <h5>Recent Applications</h5>
+  {% for a in recent_applications %}
+  <div class="d-flex justify-content-between border-bottom py-2">
+    <div>{{ a.candidate.user.full_name }} — <a href="{{ url_for('recruiter.applicants', job_id=a.job_id) }}">{{ a.job.title }}</a></div>
+    <span class="badge bg-secondary">{{ a.status.replace('_',' ').title() }}</span>
+  </div>
+  {% else %}
+  <p class="text-muted">No applications yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

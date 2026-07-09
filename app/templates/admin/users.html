@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<h3 class="mb-4">Manage Users</h3>
+<form method="get" class="mb-3">
+  <select name="role" class="form-select w-auto d-inline" onchange="this.form.submit()">
+    <option value="">All roles</option>
+    <option value="candidate" {{ 'selected' if role_filter == 'candidate' }}>Candidate</option>
+    <option value="recruiter" {{ 'selected' if role_filter == 'recruiter' }}>Recruiter</option>
+    <option value="admin" {{ 'selected' if role_filter == 'admin' }}>Admin</option>
+  </select>
+</form>
+<table class="table bg-white">
+<thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead>
+<tbody>
+{% for u in users %}
+<tr>
+  <td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+  <td><span class="badge bg-{{ 'success' if u.is_active_flag else 'secondary' }}">{{ 'Active' if u.is_active_flag else 'Inactive' }}</span></td>
+  <td>{{ u.created_at.strftime('%b %d, %Y') }}</td>
+  <td>
+    <form method="post" action="{{ url_for('admin.toggle_user_active', user_id=u.id) }}">
+      <button class="btn btn-sm btn-outline-secondary">{{ 'Deactivate' if u.is_active_flag else 'Activate' }}</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

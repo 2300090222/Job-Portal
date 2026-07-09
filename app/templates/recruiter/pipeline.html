@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Pipeline{% endblock %}
+{% block content %}
+<h3 class="mb-4">Pipeline — {{ job.title }}</h3>
+<div class="d-flex gap-3 overflow-auto pb-3">
+  {% for stage in stages %}
+  <div class="pipeline-col">
+    <h6 class="text-uppercase small text-muted">{{ stage.replace('_',' ') }} ({{ apps_by_stage[stage]|length }})</h6>
+    {% for a in apps_by_stage[stage] %}
+    <div class="card p-2 mb-2">
+      <a href="{{ url_for('recruiter.candidate_profile', candidate_id=a.candidate_id) }}" class="small fw-bold">{{ a.candidate.user.full_name }}</a>
+      <div class="small text-muted">Match: {{ a.match_score or '-' }}%</div>
+      <form method="post" action="{{ url_for('recruiter.update_application_status', app_id=a.id) }}" class="mt-1">
+        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+          {% for s in stages %}
+          <option value="{{ s }}" {{ 'selected' if a.status == s }}>{{ s.replace('_',' ').title() }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
